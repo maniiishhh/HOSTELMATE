@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | HostelMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#0a0f1e}
+        /* LEFT PANEL — BRANDING */
+        .auth-brand{position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px;overflow:hidden}
+        .auth-brand-bg{position:absolute;inset:0}
+        .auth-brand-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(1.2)}
+        .auth-brand-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,15,30,.85),rgba(99,102,241,.3))}
+        .auth-brand-content{position:relative;z-index:2;color:#fff}
+        .auth-brand-content .brand{display:flex;align-items:center;gap:14px;margin-bottom:48px}
+        .auth-brand-content .brand-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:1.2rem}
+        .auth-brand-content .brand strong{font-size:1.2rem}
+        .auth-brand-content .brand small{color:rgba(255,255,255,.5);font-size:.8rem}
+        .auth-brand-content h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-bottom:20px}
+        .auth-brand-content h2 span{background:linear-gradient(135deg,#60a5fa,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .auth-brand-content p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.7;max-width:40ch}
+        .auth-features{margin-top:40px;display:grid;gap:16px}
+        .auth-feature{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+        .auth-feature i{color:#60a5fa;font-size:1rem;width:20px;text-align:center}
+        .auth-feature span{color:rgba(255,255,255,.8);font-weight:600;font-size:.9rem}
+
+        /* RIGHT PANEL — FORM */
+        .auth-panel{display:flex;align-items:center;justify-content:center;padding:40px;background:#0d1225;overflow-y:auto}
+        .auth-card{width:min(460px,100%);animation:fadeUp .5s ease}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .auth-header{margin-bottom:28px}
+        .auth-header h1{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#fff;margin:0 0 8px}
+        .auth-header p{color:rgba(255,255,255,.5);margin:0;font-size:.95rem}
+        .auth-form{display:grid;gap:16px}
+        .auth-form label{display:grid;gap:7px;font-weight:700;font-size:.82rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em}
+        .auth-form input,.auth-form select{padding:14px 18px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-size:1rem;font-family:inherit;transition:all .2s}
+        .auth-form input:focus,.auth-form select:focus{outline:none;border-color:#6366f1;background:rgba(99,102,241,.08)}
+        .auth-form input::placeholder{color:rgba(255,255,255,.25)}
+        .auth-form select{appearance:none;cursor:pointer}
+        .auth-form select option{background:#1a1a2e;color:#fff}
+        .auth-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+        .role-toggle input{display:none}
+        .role-toggle label{padding:14px;text-align:center;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .25s;color:rgba(255,255,255,.4);text-transform:none;letter-spacing:0}
+        .role-toggle label:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.03)}
+        .role-toggle input:checked+label{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff}
+        .btn{border:0;border-radius:14px;padding:15px 24px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:.95rem;font-family:inherit}
+        .btn-primary{color:#fff;background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 8px 24px rgba(99,102,241,.3)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(99,102,241,.4)}
+        .btn-google{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+        .btn-google:hover{background:rgba(255,255,255,.1)}
+        .btn-google img{width:20px;height:20px}
+        .auth-divider{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.3);font-size:.85rem}
+        .auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+        .auth-footer{text-align:center;margin-top:22px;color:rgba(255,255,255,.5);font-size:.92rem}
+        .auth-footer a{color:#818cf8;font-weight:700;text-decoration:none}
+        .back-link{text-align:center;margin-top:18px}
+        .back-link a{color:rgba(255,255,255,.4);font-weight:600;font-size:.88rem;text-decoration:none;transition:color .2s}
+        .back-link a:hover{color:#fff}
+        .auth-toast{position:fixed;top:20px;right:20px;padding:16px 24px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(34,197,94,.3);transform:translateX(120%);transition:transform .3s ease;z-index:999}
+        .auth-toast.show{transform:translateX(0)}
+
+        @media(max-width:900px){
+            body{grid-template-columns:1fr}
+            .auth-brand{display:none}
+            .auth-panel{min-height:100vh}
+            .auth-row{grid-template-columns:1fr}
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-brand">
+        <div class="auth-brand-bg">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=900&fit=crop&q=80" alt="Modern building">
+            <div class="auth-brand-overlay"></div>
+        </div>
+        <div class="auth-brand-content">
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                <div>
+                    <strong>HostelMate</strong><br>
+                    <small>Find PGs near you</small>
+                </div>
+            </div>
+            <h2>Join the<br><span>HostelMate</span><br>Community</h2>
+            <p>Whether you're a student looking for the perfect PG or an owner managing properties — we've got you covered.</p>
+            <div class="auth-features">
+                <div class="auth-feature"><i class="fa-solid fa-people-arrows"></i><span>Smart Roommate Matching</span></div>
+                <div class="auth-feature"><i class="fa-solid fa-triangle-exclamation"></i><span>Complaint Management System</span></div>
+                <div class="auth-feature"><i class="fa-solid fa-indian-rupee-sign"></i><span>Integrated Payment Tracking</span></div>
+                <div class="auth-feature"><i class="fa-solid fa-clock-rotate-left"></i><span>Auto-Escalation (48hr)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create your account</h1>
+                <p>Join HostelMate to book PGs or manage your property</p>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="role-toggle">
+                    <input type="radio" name="role" value="user" id="roleUser" checked>
+                    <label for="roleUser"><i class="fa-solid fa-user"></i> I'm a Tenant</label>
+                    <input type="radio" name="role" value="admin" id="roleAdmin">
+                    <label for="roleAdmin"><i class="fa-solid fa-building"></i> I'm a PG Owner</label>
+                </div>
+                <div class="auth-row">
+                    <label>First Name <input type="text" name="fname" placeholder="Riya" required></label>
+                    <label>Last Name <input type="text" name="lname" placeholder="Sharma" required></label>
+                </div>
+                <label>Email <input type="email" name="email" placeholder="you@example.com" required></label>
+                <label>Phone <input type="tel" name="phone" placeholder="+91 98765 43210" required></label>
+                <label>Password <input type="password" name="password" placeholder="Min 6 characters" minlength="6" required></label>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+                <div class="auth-divider">or</div>
+                <button type="button" class="btn btn-google"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> Sign up with Google</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+            <div class="back-link">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+            </div>
+        </div>
+    </div>
+    <div class="auth-toast" id="toast"></div>
+    <script>
+        document.getElementById('signupForm').addEventListener('submit',function(e){
+            e.preventDefault();
+            const fd = new FormData(this);
+            const user = {
+                name: fd.get('fname')+' '+fd.get('lname'),
+                email: fd.get('email'),
+                phone: fd.get('phone'),
+                password: fd.get('password'),
+                role: fd.get('role'),
+                createdAt: new Date().toISOString()
+            };
+            const users = JSON.parse(localStorage.getItem('hostelmate_users')||'[]');
+            if(users.find(u=>u.email===user.email)){
+                showToast('❌ Email already registered'); return;
+            }
+            users.push(user);
+            localStorage.setItem('hostelmate_users',JSON.stringify(users));
+            localStorage.setItem('hostelmate_user',JSON.stringify({name:user.name,email:user.email,role:user.role}));
+            showToast('✅ Account created! Redirecting...');
+            setTimeout(()=>{ window.location.href = user.role==='admin' ? 'admin.html' : 'user.html'; },1200);
+        });
+        function showToast(msg){
+            const t=document.getElementById('toast');
+            t.textContent=msg; t.classList.add('show');
+            setTimeout(()=>t.classList.remove('show'),3000);
+        }
+    </script>
+</body>
+</html>

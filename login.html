@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | HostelMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#0a0f1e}
+        /* LEFT PANEL — BRANDING */
+        .auth-brand{position:relative;display:flex;flex-direction:column;justify-content:center;padding:60px;overflow:hidden}
+        .auth-brand-bg{position:absolute;inset:0}
+        .auth-brand-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(1.2)}
+        .auth-brand-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,15,30,.85),rgba(99,102,241,.3))}
+        .auth-brand-content{position:relative;z-index:2;color:#fff}
+        .auth-brand-content .brand{display:flex;align-items:center;gap:14px;margin-bottom:48px}
+        .auth-brand-content .brand-mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:1.2rem}
+        .auth-brand-content .brand strong{font-size:1.2rem}
+        .auth-brand-content .brand small{color:rgba(255,255,255,.5);font-size:.8rem}
+        .auth-brand-content h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-bottom:20px}
+        .auth-brand-content h2 span{background:linear-gradient(135deg,#60a5fa,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .auth-brand-content p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.7;max-width:40ch}
+        .auth-features{margin-top:40px;display:grid;gap:16px}
+        .auth-feature{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+        .auth-feature i{color:#60a5fa;font-size:1rem;width:20px;text-align:center}
+        .auth-feature span{color:rgba(255,255,255,.8);font-weight:600;font-size:.9rem}
+
+        /* RIGHT PANEL — FORM */
+        .auth-panel{display:flex;align-items:center;justify-content:center;padding:40px;background:#0d1225}
+        .auth-card{width:min(440px,100%);animation:fadeUp .5s ease}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .auth-header{margin-bottom:32px}
+        .auth-header h1{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#fff;margin:0 0 8px}
+        .auth-header p{color:rgba(255,255,255,.5);margin:0;font-size:.95rem}
+        .auth-form{display:grid;gap:18px}
+        .auth-form label{display:grid;gap:7px;font-weight:700;font-size:.85rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em}
+        .auth-form input{padding:15px 18px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-size:1rem;font-family:inherit;transition:all .2s}
+        .auth-form input:focus{outline:none;border-color:#6366f1;background:rgba(99,102,241,.08)}
+        .auth-form input::placeholder{color:rgba(255,255,255,.25)}
+        .remember-row{display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+        .remember-row label{display:flex;align-items:center;gap:8px;flex-direction:row;cursor:pointer;color:rgba(255,255,255,.6);text-transform:none;letter-spacing:0}
+        .remember-row input[type="checkbox"]{width:18px;height:18px;accent-color:#6366f1}
+        .remember-row a{color:#818cf8;font-weight:600;font-size:.85rem;text-decoration:none}
+        .btn{border:0;border-radius:14px;padding:15px 24px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:.95rem;font-family:inherit}
+        .btn-primary{color:#fff;background:linear-gradient(135deg,#3b82f6,#6366f1);box-shadow:0 8px 24px rgba(99,102,241,.3)}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(99,102,241,.4)}
+        .btn-google{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+        .btn-google:hover{background:rgba(255,255,255,.1)}
+        .btn-google img{width:20px;height:20px}
+        .auth-divider{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.3);font-size:.85rem}
+        .auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+        .auth-footer{text-align:center;margin-top:24px;color:rgba(255,255,255,.5);font-size:.92rem}
+        .auth-footer a{color:#818cf8;font-weight:700;text-decoration:none}
+        .back-link{text-align:center;margin-top:20px}
+        .back-link a{color:rgba(255,255,255,.4);font-weight:600;font-size:.88rem;text-decoration:none;transition:color .2s}
+        .back-link a:hover{color:#fff}
+        .auth-toast{position:fixed;top:20px;right:20px;padding:16px 24px;border-radius:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(34,197,94,.3);transform:translateX(120%);transition:transform .3s ease;z-index:999}
+        .auth-toast.show{transform:translateX(0)}
+
+        @media(max-width:900px){
+            body{grid-template-columns:1fr}
+            .auth-brand{display:none}
+            .auth-panel{min-height:100vh}
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-brand">
+        <div class="auth-brand-bg">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=900&fit=crop&q=80" alt="Modern building">
+            <div class="auth-brand-overlay"></div>
+        </div>
+        <div class="auth-brand-content">
+            <div class="brand">
+                <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                <div>
+                    <strong>HostelMate</strong><br>
+                    <small>Find PGs near you</small>
+                </div>
+            </div>
+            <h2>Welcome back to<br><span>HostelMate</span></h2>
+            <p>Access your bookings, manage your stay, and discover new PGs — all from your personalized dashboard.</p>
+            <div class="auth-features">
+                <div class="auth-feature"><i class="fa-solid fa-bed"></i><span>Instant Room Booking</span></div>
+                <div class="auth-feature"><i class="fa-solid fa-shield-halved"></i><span>Verified & Safe Listings</span></div>
+                <div class="auth-feature"><i class="fa-solid fa-headset"></i><span>24/7 Smart Support</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Sign in to your account</h1>
+                <p>Enter your credentials to access your dashboard</p>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <label>Email <input type="email" name="email" placeholder="you@example.com" required></label>
+                <label>Password <input type="password" name="password" placeholder="••••••••" required></label>
+                <div class="remember-row">
+                    <label><input type="checkbox" name="remember"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+                <div class="auth-divider">or</div>
+                <button type="button" class="btn btn-google"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> Continue with Google</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="signup.html">Sign Up</a>
+            </div>
+            <div class="back-link">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+            </div>
+        </div>
+    </div>
+    <div class="auth-toast" id="toast"></div>
+    <script>
+        const USERS = [
+            {email:'user@hostelmate.in',password:'user123',name:'Riya Sharma',role:'user'},
+            {email:'admin@hostelmate.in',password:'admin123',name:'Admin User',role:'admin'}
+        ];
+        document.getElementById('loginForm').addEventListener('submit',function(e){
+            e.preventDefault();
+            const fd = new FormData(this);
+            const email = fd.get('email'), pass = fd.get('password');
+            const registered = JSON.parse(localStorage.getItem('hostelmate_users')||'[]');
+            const allUsers = [...USERS,...registered];
+            const user = allUsers.find(u=>u.email===email && u.password===pass);
+            if(user){
+                localStorage.setItem('hostelmate_user',JSON.stringify({name:user.name,email:user.email,role:user.role}));
+                showToast('✅ Welcome back, '+user.name.split(' ')[0]+'!');
+                setTimeout(()=>{ window.location.href = user.role==='admin' ? 'admin.html' : 'user.html'; },1200);
+            } else {
+                showToast('❌ Invalid email or password');
+            }
+        });
+        function showToast(msg){
+            const t=document.getElementById('toast');
+            t.textContent=msg; t.classList.add('show');
+            setTimeout(()=>t.classList.remove('show'),3000);
+        }
+    </script>
+</body>
+</html>

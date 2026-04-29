@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | HostelMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dash-layout">
+        <!-- SIDEBAR -->
+        <aside class="dash-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                    <span class="brand-copy"><strong>HostelMate</strong><small>User Panel</small></span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="sidebar-link is-active" data-tab="overview"><i class="fa-solid fa-house"></i> Overview</a>
+                <a href="#bookings" class="sidebar-link" data-tab="bookings"><i class="fa-solid fa-calendar-check"></i> My Bookings</a>
+                <a href="#saved" class="sidebar-link" data-tab="saved"><i class="fa-solid fa-heart"></i> Saved PGs</a>
+                <a href="#profile" class="sidebar-link" data-tab="profile"><i class="fa-solid fa-user-gear"></i> Profile</a>
+                <div class="sidebar-divider"></div>
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-magnifying-glass"></i> Find PGs</a>
+                <a href="#" class="sidebar-link" id="userLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="dash-main">
+            <header class="dash-header">
+                <button class="hamburger dash-hamburger" id="sidebarToggle"><span></span><span></span><span></span></button>
+                <h2 id="pageTitle">Overview</h2>
+                <div class="dash-user-info">
+                    <span id="userName">User</span>
+                    <div class="dash-avatar"><i class="fa-solid fa-circle-user"></i></div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW TAB -->
+            <section class="dash-tab is-active" id="tab-overview">
+                <div class="dash-stats-row">
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(59,130,246,.15)"><i class="fa-solid fa-calendar-check" style="color:#60a5fa"></i></div><div><strong id="totalBookings">0</strong><span>Total Bookings</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(34,197,94,.15)"><i class="fa-solid fa-check-circle" style="color:#4ade80"></i></div><div><strong id="activeBookings">0</strong><span>Active Stays</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(234,179,8,.15)"><i class="fa-solid fa-heart" style="color:#fbbf24"></i></div><div><strong id="savedCount">0</strong><span>Saved PGs</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(168,85,247,.15)"><i class="fa-solid fa-indian-rupee-sign" style="color:#c084fc"></i></div><div><strong id="totalSpent">₹0</strong><span>Total Spent</span></div></div>
+                </div>
+                <div class="dash-section">
+                    <h3>Recent Bookings</h3>
+                    <div id="recentBookings" class="dash-table-wrap"></div>
+                </div>
+                <div class="dash-section">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <a href="index.html#explore" class="action-card"><i class="fa-solid fa-magnifying-glass"></i><span>Find PGs Near Me</span></a>
+                        <a href="#bookings" class="action-card" data-tab="bookings"><i class="fa-solid fa-calendar"></i><span>View All Bookings</span></a>
+                        <a href="#profile" class="action-card" data-tab="profile"><i class="fa-solid fa-user-pen"></i><span>Edit Profile</span></a>
+                        <a href="index.html#contact" class="action-card"><i class="fa-solid fa-headset"></i><span>Get Support</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOOKINGS TAB -->
+            <section class="dash-tab" id="tab-bookings">
+                <div class="dash-section">
+                    <div class="section-header"><h3>All Bookings</h3><a href="index.html#explore" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Book New PG</a></div>
+                    <div id="allBookings" class="dash-table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- SAVED TAB -->
+            <section class="dash-tab" id="tab-saved">
+                <div class="dash-section">
+                    <h3>Saved PGs</h3>
+                    <p class="text-muted">PGs you've saved will appear here. Browse PGs and click the heart icon to save them.</p>
+                    <div id="savedList" class="saved-grid"></div>
+                </div>
+            </section>
+
+            <!-- PROFILE TAB -->
+            <section class="dash-tab" id="tab-profile">
+                <div class="dash-section" style="max-width:600px">
+                    <h3>Edit Profile</h3>
+                    <form class="profile-form" id="profileForm">
+                        <label>Full Name <input type="text" id="profName" placeholder="Your name"></label>
+                        <label>Email <input type="email" id="profEmail" placeholder="Email" readonly></label>
+                        <label>Phone <input type="tel" id="profPhone" placeholder="+91 XXXXX XXXXX"></label>
+                        <label>Preferred Area
+                            <select id="profArea">
+                                <option value="">Any</option>
+                                <option>Koramangala</option><option>HSR Layout</option><option>Indiranagar</option>
+                                <option>BTM Layout</option><option>Marathahalli</option><option>Electronic City</option>
+                                <option>Whitefield</option><option>Jayanagar</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-save"></i> Save Changes</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Auth check
+        const user = JSON.parse(localStorage.getItem('hostelmate_user')||'null');
+        if(!user){ window.location.href='login.html'; }
+
+        // Populate user info
+        document.getElementById('userName').textContent = user?.name||'User';
+        document.getElementById('profName').value = user?.name||'';
+        document.getElementById('profEmail').value = user?.email||'';
+
+        // Tabs
+        document.querySelectorAll('[data-tab]').forEach(link=>{
+            link.addEventListener('click',e=>{
+                e.preventDefault();
+                const tab = link.dataset.tab;
+                document.querySelectorAll('.dash-tab').forEach(t=>t.classList.remove('is-active'));
+                document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('is-active'));
+                document.getElementById('tab-'+tab)?.classList.add('is-active');
+                link.classList.add('is-active');
+                document.getElementById('pageTitle').textContent = tab.charAt(0).toUpperCase()+tab.slice(1);
+            });
+        });
+
+        // Check hash
+        if(location.hash){
+            const tab = location.hash.replace('#','');
+            document.querySelector(`[data-tab="${tab}"]`)?.click();
+        }
+
+        // Sidebar toggle mobile
+        document.getElementById('sidebarToggle')?.addEventListener('click',()=>{
+            document.getElementById('sidebar')?.classList.toggle('is-open');
+        });
+
+        // Logout
+        document.getElementById('userLogout')?.addEventListener('click',e=>{
+            e.preventDefault();
+            localStorage.removeItem('hostelmate_user');
+            window.location.href='index.html';
+        });
+
+        // Load bookings
+        function loadBookings(){
+            const bookings = JSON.parse(localStorage.getItem('hostelmateBookings')||'[]');
+            const userBookings = bookings.filter(b=> !user?.email || true); // Show all for demo
+            document.getElementById('totalBookings').textContent = userBookings.length;
+            document.getElementById('activeBookings').textContent = Math.min(userBookings.length, 2);
+            const totalSpent = userBookings.reduce((s,b)=>s+6500,0);
+            document.getElementById('totalSpent').textContent = '₹'+totalSpent.toLocaleString('en-IN');
+
+            const tableHTML = userBookings.length===0
+                ? '<div class="empty-state"><i class="fa-solid fa-calendar-xmark"></i><p>No bookings yet. <a href="index.html#explore">Find a PG</a></p></div>'
+                : `<table class="dash-table"><thead><tr><th>Property</th><th>Move-in</th><th>Duration</th><th>Status</th><th>Action</th></tr></thead><tbody>
+                    ${userBookings.map((b,i)=>`<tr>
+                        <td><strong>${b.property||'PG Booking'}</strong></td>
+                        <td>${b.moveInDate||'—'}</td>
+                        <td>${b.duration||'—'} months</td>
+                        <td><span class="status-badge status-${i===0?'active':'pending'}">${i===0?'Active':'Confirmed'}</span></td>
+                        <td><button class="btn btn-sm btn-secondary" onclick="alert('Booking details for: ${b.property}')">View</button></td>
+                    </tr>`).join('')}
+                </tbody></table>`;
+
+            document.getElementById('recentBookings').innerHTML = tableHTML;
+            document.getElementById('allBookings').innerHTML = tableHTML;
+        }
+
+        // Profile save
+        document.getElementById('profileForm')?.addEventListener('submit',e=>{
+            e.preventDefault();
+            const updated = {...user, name: document.getElementById('profName').value};
+            localStorage.setItem('hostelmate_user',JSON.stringify(updated));
+            alert('✅ Profile updated!');
+        });
+
+        loadBookings();
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | HostelMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dash-layout">
+        <aside class="dash-sidebar admin-sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand">
+                    <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                    <span class="brand-copy"><strong>HostelMate</strong><small>Admin Panel</small></span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link is-active" data-tab="overview"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                <a href="#" class="sidebar-link" data-tab="properties"><i class="fa-solid fa-building"></i> Properties</a>
+                <a href="#" class="sidebar-link" data-tab="bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
+                <a href="#" class="sidebar-link" data-tab="tenants"><i class="fa-solid fa-users"></i> Tenants</a>
+                <a href="#" class="sidebar-link" data-tab="payments"><i class="fa-solid fa-indian-rupee-sign"></i> Payments</a>
+                <a href="#" class="sidebar-link" data-tab="add-property"><i class="fa-solid fa-circle-plus"></i> Add Property</a>
+                <div class="sidebar-divider"></div>
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-globe"></i> View Website</a>
+                <a href="#" class="sidebar-link" id="adminLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="dash-main">
+            <header class="dash-header">
+                <button class="hamburger dash-hamburger" id="sidebarToggle"><span></span><span></span><span></span></button>
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="dash-user-info">
+                    <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+                    <span id="adminName">Admin</span>
+                    <div class="dash-avatar admin-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section class="dash-tab is-active" id="tab-overview">
+                <div class="dash-stats-row">
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(59,130,246,.15)"><i class="fa-solid fa-building" style="color:#60a5fa"></i></div><div><strong>20</strong><span>Total Properties</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(34,197,94,.15)"><i class="fa-solid fa-bed" style="color:#4ade80"></i></div><div><strong>142</strong><span>Available Rooms</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(234,179,8,.15)"><i class="fa-solid fa-users" style="color:#fbbf24"></i></div><div><strong id="tenantCount">0</strong><span>Active Tenants</span></div></div>
+                    <div class="dash-stat-card"><div class="stat-icon" style="background:rgba(168,85,247,.15)"><i class="fa-solid fa-indian-rupee-sign" style="color:#c084fc"></i></div><div><strong id="totalRevenue">₹0</strong><span>Monthly Revenue</span></div></div>
+                </div>
+                <div class="dash-grid-2">
+                    <div class="dash-section">
+                        <h3>Recent Bookings</h3>
+                        <div id="recentBookingsAdmin"></div>
+                    </div>
+                    <div class="dash-section">
+                        <h3>Occupancy Overview</h3>
+                        <div class="occupancy-chart">
+                            <div class="occ-bar"><span class="occ-label">Koramangala</span><div class="occ-track"><div class="occ-fill" style="width:85%">85%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">HSR Layout</span><div class="occ-track"><div class="occ-fill" style="width:72%">72%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">Indiranagar</span><div class="occ-track"><div class="occ-fill" style="width:90%">90%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">BTM Layout</span><div class="occ-track"><div class="occ-fill" style="width:65%">65%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">Marathahalli</span><div class="occ-track"><div class="occ-fill" style="width:78%">78%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">Electronic City</span><div class="occ-track"><div class="occ-fill" style="width:60%">60%</div></div></div>
+                            <div class="occ-bar"><span class="occ-label">Whitefield</span><div class="occ-track"><div class="occ-fill" style="width:82%">82%</div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROPERTIES -->
+            <section class="dash-tab" id="tab-properties">
+                <div class="dash-section">
+                    <div class="section-header"><h3>Manage Properties</h3><button class="btn btn-primary btn-sm" onclick="document.querySelector('[data-tab=add-property]').click()"><i class="fa-solid fa-plus"></i> Add New</button></div>
+                    <div id="propertiesTable"></div>
+                </div>
+            </section>
+
+            <!-- BOOKINGS -->
+            <section class="dash-tab" id="tab-bookings">
+                <div class="dash-section">
+                    <div class="section-header"><h3>All Bookings</h3><span class="result-count" id="bookingCount">0 bookings</span></div>
+                    <div id="adminBookingsTable"></div>
+                </div>
+            </section>
+
+            <!-- TENANTS -->
+            <section class="dash-tab" id="tab-tenants">
+                <div class="dash-section">
+                    <h3>Registered Tenants</h3>
+                    <div id="tenantsTable"></div>
+                </div>
+            </section>
+
+            <!-- PAYMENTS -->
+            <section class="dash-tab" id="tab-payments">
+                <div class="dash-section">
+                    <h3>Payment History</h3>
+                    <div id="paymentsTable"></div>
+                </div>
+            </section>
+
+            <!-- ADD PROPERTY -->
+            <section class="dash-tab" id="tab-add-property">
+                <div class="dash-section" style="max-width:700px">
+                    <h3>Add New Property</h3>
+                    <form class="profile-form" id="addPropertyForm">
+                        <label>Property Name <input type="text" name="name" placeholder="e.g. Sunshine PG" required></label>
+                        <div class="auth-row">
+                            <label>Area <select name="area" required>
+                                <option value="">Select area</option>
+                                <option>Koramangala</option><option>HSR Layout</option><option>Indiranagar</option>
+                                <option>BTM Layout</option><option>Marathahalli</option><option>Electronic City</option>
+                                <option>Whitefield</option><option>Jayanagar</option><option>JP Nagar</option>
+                                <option>Bellandur</option><option>Sarjapur Road</option><option>Hebbal</option>
+                            </select></label>
+                            <label>Type <select name="type" required>
+                                <option value="">Select</option>
+                                <option value="student">Student</option>
+                                <option value="working">Working Professional</option>
+                                <option value="co-living">Co-living</option>
+                            </select></label>
+                        </div>
+                        <div class="auth-row">
+                            <label>Gender <select name="gender" required>
+                                <option value="co-ed">Co-ed</option>
+                                <option value="boys">Boys Only</option>
+                                <option value="girls">Girls Only</option>
+                            </select></label>
+                            <label>Price (₹/month) <input type="number" name="price" placeholder="6500" required></label>
+                        </div>
+                        <label>Full Address <input type="text" name="address" placeholder="Full address" required></label>
+                        <div class="auth-row">
+                            <label>Total Rooms <input type="number" name="rooms" placeholder="20" required></label>
+                            <label>Available Rooms <input type="number" name="available" placeholder="5" required></label>
+                        </div>
+                        <label>Phone <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required></label>
+                        <label>Description <textarea name="desc" rows="3" placeholder="Describe your property..." style="padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);font-size:1rem;resize:vertical" required></textarea></label>
+                        <label>Amenities (comma separated) <input type="text" name="amenities" placeholder="Wi-Fi, Meals, Laundry, Security"></label>
+                        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-plus"></i> Add Property</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        // Auth
+        const user = JSON.parse(localStorage.getItem('hostelmate_user')||'null');
+        document.getElementById('adminName').textContent = user?.name||'Admin';
+
+        // Tabs
+        document.querySelectorAll('[data-tab]').forEach(link=>{
+            link.addEventListener('click',e=>{
+                e.preventDefault();
+                const tab=link.dataset.tab;
+                document.querySelectorAll('.dash-tab').forEach(t=>t.classList.remove('is-active'));
+                document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('is-active'));
+                document.getElementById('tab-'+tab)?.classList.add('is-active');
+                link.classList.add('is-active');
+                document.getElementById('pageTitle').textContent = tab.replace('-',' ').replace(/\b\w/g,c=>c.toUpperCase());
+            });
+        });
+
+        // Sidebar toggle
+        document.getElementById('sidebarToggle')?.addEventListener('click',()=>{
+            document.getElementById('sidebar')?.classList.toggle('is-open');
+        });
+
+        // Logout
+        document.getElementById('adminLogout')?.addEventListener('click',e=>{
+            e.preventDefault();
+            localStorage.removeItem('hostelmate_user');
+            window.location.href='index.html';
+        });
+
+        // Load data
+        function loadDashboard(){
+            const bookings = JSON.parse(localStorage.getItem('hostelmateBookings')||'[]');
+            const users = JSON.parse(localStorage.getItem('hostelmate_users')||'[]');
+
+            document.getElementById('tenantCount').textContent = Math.max(bookings.length, users.filter(u=>u.role==='user').length);
+            document.getElementById('totalRevenue').textContent = '₹'+(bookings.length * 6500).toLocaleString('en-IN');
+            document.getElementById('bookingCount').textContent = bookings.length + ' bookings';
+
+            // Recent bookings
+            const bookingHTML = bookings.length===0
+                ? '<div class="empty-state"><i class="fa-solid fa-inbox"></i><p>No bookings yet</p></div>'
+                : `<table class="dash-table"><thead><tr><th>Guest</th><th>Property</th><th>Date</th><th>Status</th></tr></thead><tbody>
+                    ${bookings.slice(-5).reverse().map((b,i)=>`<tr>
+                        <td>${b.name||'Guest'}</td>
+                        <td><strong>${b.property||'—'}</strong></td>
+                        <td>${b.moveInDate||b.timestamp||'—'}</td>
+                        <td><span class="status-badge status-${i===0?'active':'pending'}">${i===0?'New':'Confirmed'}</span></td>
+                    </tr>`).join('')}</tbody></table>`;
+            document.getElementById('recentBookingsAdmin').innerHTML = bookingHTML;
+            document.getElementById('adminBookingsTable').innerHTML = bookingHTML;
+
+            // Properties table
+            document.getElementById('propertiesTable').innerHTML = `
+                <table class="dash-table"><thead><tr><th>Name</th><th>Area</th><th>Type</th><th>Price</th><th>Rooms</th><th>Actions</th></tr></thead><tbody>
+                ${properties.map(p=>`<tr>
+                    <td><strong>${p.name}</strong></td>
+                    <td>${p.area}</td>
+                    <td><span class="status-badge status-active">${p.type}</span></td>
+                    <td>₹${p.price.toLocaleString('en-IN')}</td>
+                    <td>${p.available}/${p.rooms}</td>
+                    <td><button class="btn btn-sm btn-secondary">Edit</button></td>
+                </tr>`).join('')}</tbody></table>`;
+
+            // Tenants
+            document.getElementById('tenantsTable').innerHTML = users.length===0
+                ? '<div class="empty-state"><i class="fa-solid fa-users"></i><p>No registered users yet</p></div>'
+                : `<table class="dash-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody>
+                    ${users.map(u=>`<tr>
+                        <td><strong>${u.name}</strong></td>
+                        <td>${u.email}</td>
+                        <td><span class="status-badge status-${u.role==='admin'?'active':'pending'}">${u.role}</span></td>
+                        <td>${u.createdAt?new Date(u.createdAt).toLocaleDateString():'—'}</td>
+                    </tr>`).join('')}</tbody></table>`;
+
+            // Payments (simulated)
+            document.getElementById('paymentsTable').innerHTML = bookings.length===0
+                ? '<div class="empty-state"><i class="fa-solid fa-receipt"></i><p>No payments recorded</p></div>'
+                : `<table class="dash-table"><thead><tr><th>Tenant</th><th>Property</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead><tbody>
+                    ${bookings.map((b,i)=>`<tr>
+                        <td>${b.name||'—'}</td>
+                        <td>${b.property||'—'}</td>
+                        <td><strong>₹6,500</strong></td>
+                        <td>${b.timestamp||'—'}</td>
+                        <td><span class="status-badge status-active">Paid</span></td>
+                    </tr>`).join('')}</tbody></table>`;
+        }
+
+        // Add property
+        document.getElementById('addPropertyForm')?.addEventListener('submit',e=>{
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            alert(`✅ Property "${fd.get('name')}" added successfully!\n\nArea: ${fd.get('area')}\nPrice: ₹${fd.get('price')}/month\nRooms: ${fd.get('rooms')}`);
+            e.target.reset();
+            document.querySelector('[data-tab="properties"]')?.click();
+        });
+
+        loadDashboard();
+    </script>
+</body>
+</html>

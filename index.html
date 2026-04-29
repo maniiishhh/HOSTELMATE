@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelMate | Find PGs & Hostels Near You in Bangalore</title>
+    <meta name="description" content="Find verified PGs and hostels near you in Bangalore. Auto-detect your location, compare amenities, prices, and book with confidence.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBqiiGwQXZGEbEHEMDC-rc5SLobkiR2pa4&libraries=places&callback=Function.prototype" async defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="navbar" id="navbar">
+            <div class="nav-container">
+                <a class="brand" href="#home" aria-label="HostelMate home">
+                    <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                    <span class="brand-copy">
+                        <strong>HostelMate</strong>
+                        <small>Find PGs near you</small>
+                    </span>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="nav-links" id="navLinks">
+                    <a href="#explore">Explore</a>
+                    <a href="#features">Benefits</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#testimonials">Reviews</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    <div class="nav-dropdown" id="signupDropdown">
+                        <button class="btn btn-ghost nav-dropdown-trigger" id="signupTrigger">
+                            <i class="fa-solid fa-user"></i> Sign Up <i class="fa-solid fa-chevron-down dd-arrow"></i>
+                        </button>
+                        <div class="nav-dropdown-menu" id="signupMenu">
+                            <a href="signup.html" class="dropdown-item"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            <a href="login.html" class="dropdown-item"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+                        </div>
+                    </div>
+                    <a href="admin.html" class="btn btn-primary"><i class="fa-solid fa-gauge-high"></i> Admin Dashboard</a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero-v2" id="home">
+                <div class="hero-v2-bg">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&h=1080&fit=crop&q=85" alt="Modern co-living space" class="hero-v2-img">
+                    <div class="hero-v2-overlay"></div>
+                    <div class="hero-v2-grain"></div>
+                </div>
+
+                <div class="hero-v2-content container">
+                    <div class="hero-v2-top reveal">
+                        <span class="hero-v2-badge">
+                            <span class="badge-dot"></span> PS-17 — Hostel Management System
+                        </span>
+                    </div>
+
+                    <div class="hero-v2-center reveal">
+                        <h1 class="hero-v2-title">
+                            <span class="title-line">PG &amp; Hostel</span>
+                            <span class="title-line title-accent">Room Allocation</span>
+                            <span class="title-line title-sub">&amp; Complaint Management</span>
+                        </h1>
+                        <p class="hero-v2-desc">Book rooms, set roommate preferences, file complaints with photos, and track payments — all in one smart platform. Management gets real-time occupancy, complaint queues, and auto-escalation.</p>
+                        <div class="hero-v2-actions">
+                            <button class="btn btn-hero-primary" id="nearMeBtn"><i class="fa-solid fa-location-crosshairs"></i> Find PGs Near Me</button>
+                            <button class="btn btn-hero-outline" data-scroll="#explore"><i class="fa-solid fa-compass"></i> Explore Listings</button>
+                            <a href="admin.html" class="btn btn-hero-ghost"><i class="fa-solid fa-gauge-high"></i> Admin Dashboard</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-v2-bottom">
+                        <div class="hero-v2-stats reveal">
+                            <div class="hero-stat-item">
+                                <div class="stat-num" id="statCount">120</div>
+                                <div class="stat-label">Verified Rooms</div>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat-item">
+                                <div class="stat-num">14+</div>
+                                <div class="stat-label">Bangalore Areas</div>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat-item">
+                                <div class="stat-num">4.6</div>
+                                <div class="stat-label">Avg Rating</div>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat-item">
+                                <div class="stat-num">24/7</div>
+                                <div class="stat-label">Smart Support</div>
+                            </div>
+                        </div>
+
+                        <div class="hero-v2-search reveal">
+                            <div class="hero-search-bar">
+                                <div class="search-field-wrap">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <select id="typeSearch" aria-label="Search by property type">
+                                        <option value="">All Types</option>
+                                        <option value="student">🎓 Student PG</option>
+                                        <option value="working">💼 Working Professional</option>
+                                        <option value="co-living">🏠 Co-living Space</option>
+                                    </select>
+                                </div>
+                                <div class="search-field-wrap">
+                                    <i class="fa-solid fa-calendar"></i>
+                                    <input id="checkinDate" type="date" aria-label="Move-in date">
+                                </div>
+                                <button class="btn btn-search" id="searchButton"><i class="fa-solid fa-arrow-right"></i> Search</button>
+                            </div>
+                        </div>
+
+                        <div class="hero-v2-features reveal">
+                            <button class="feature-btn feature-card" data-feature="booking">
+                                <span class="feature-icon"><i class="fa-solid fa-bed"></i></span>
+                                <span class="feature-copy"><strong>Room Booking</strong><small>Reserve a bed in seconds</small></span>
+                            </button>
+                            <button class="feature-btn feature-card" data-feature="roommate">
+                                <span class="feature-icon"><i class="fa-solid fa-people-arrows"></i></span>
+                                <span class="feature-copy"><strong>Roommate Matching</strong><small>Find a better fit</small></span>
+                            </button>
+                            <button class="feature-btn feature-card" data-feature="complaint">
+                                <span class="feature-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                                <span class="feature-copy"><strong>Complaint System</strong><small>Raise issues fast</small></span>
+                            </button>
+                            <button class="feature-btn feature-card" data-feature="payments">
+                                <span class="feature-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                                <span class="feature-copy"><strong>Payment Tracking</strong><small>See rent status anytime</small></span>
+                            </button>
+                            <button class="feature-btn feature-card" data-feature="escalation">
+                                <span class="feature-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+                                <span class="feature-copy"><strong>Auto-Escalation</strong><small>Keep unresolved issues moving</small></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-v2-scroll-hint">
+                    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+                    <span>Scroll to explore</span>
+                </div>
+            </section>
+
+            <!-- LOCATION BANNER -->
+            <div class="location-banner" id="locationBanner">
+                <div class="container location-banner-inner">
+                    <div class="location-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                    <span id="locationText">Enable location to find PGs nearest to you</span>
+                    <button class="btn btn-primary btn-sm" id="enableLocationBtn"><i class="fa-solid fa-map-pin"></i> Enable Location</button>
+                </div>
+            </div>
+
+            <section class="section container" id="explore">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Explore Bangalore</span>
+                    <h2>PGs & Hostels Near You</h2>
+                    <p>Real listings from Koramangala, HSR, Indiranagar, BTM, Whitefield & more. Sorted by distance when location is enabled.</p>
+                    <span class="result-count" id="resultCount"></span>
+                </div>
+
+                <div class="filter-panel reveal">
+                    <div class="filter-panel-head">
+                        <div>
+                            <span class="eyebrow">Refine results</span>
+                            <h3>Organize your search in one place</h3>
+                        </div>
+                        <span class="filter-panel-note">Use type, gender, and area together for faster discovery.</span>
+                    </div>
+
+                    <div class="filter-section filter-type">
+                        <span class="filter-label">Type</span>
+                        <div class="filter-chip-row">
+                            <button class="chip is-active" data-filter="all">All</button>
+                            <button class="chip" data-filter="student">🎓 Students</button>
+                            <button class="chip" data-filter="working">💼 Professionals</button>
+                            <button class="chip" data-filter="co-living">🏠 Co-living</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-grid">
+                        <div class="filter-section filter-gender reveal">
+                            <span class="filter-label">Gender</span>
+                            <div class="filter-chip-row">
+                                <button class="chip chip-sm" data-gender="boys"><i class="fa-solid fa-mars"></i> Boys</button>
+                                <button class="chip chip-sm" data-gender="girls"><i class="fa-solid fa-venus"></i> Girls</button>
+                                <button class="chip chip-sm" data-gender="co-ed"><i class="fa-solid fa-venus-mars"></i> Co-ed</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-section filter-areas reveal">
+                            <span class="filter-label">Popular areas</span>
+                            <div class="area-chips-scroll">
+                                <button class="chip chip-sm" data-area="Koramangala">Koramangala</button>
+                                <button class="chip chip-sm" data-area="HSR Layout">HSR Layout</button>
+                                <button class="chip chip-sm" data-area="Indiranagar">Indiranagar</button>
+                                <button class="chip chip-sm" data-area="BTM Layout">BTM Layout</button>
+                                <button class="chip chip-sm" data-area="Marathahalli">Marathahalli</button>
+                                <button class="chip chip-sm" data-area="Electronic City">Electronic City</button>
+                                <button class="chip chip-sm" data-area="Whitefield">Whitefield</button>
+                                <button class="chip chip-sm" data-area="Jayanagar">Jayanagar</button>
+                                <button class="chip chip-sm" data-area="JP Nagar">JP Nagar</button>
+                                <button class="chip chip-sm" data-area="Bellandur">Bellandur</button>
+                                <button class="chip chip-sm" data-area="Sarjapur Road">Sarjapur Rd</button>
+                                <button class="chip chip-sm" data-area="Hebbal">Hebbal</button>
+                                <button class="chip chip-sm" data-area="Banashankari">Banashankari</button>
+                                <button class="chip chip-sm" data-area="Yelahanka">Yelahanka</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAP -->
+                <div id="mapContainer" class="map-container"></div>
+
+                <!-- PROPERTY GRID -->
+                <div class="property-grid" id="propertyGrid"></div>
+            </section>
+
+            <section class="section alt-bg" id="features">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Benefits</span>
+                        <h2>Why students & professionals choose HostelMate</h2>
+                        <p>Real data, real photos, real distance — not just another listing site.</p>
+                    </div>
+                    <div class="benefit-grid">
+                        <article class="benefit-card reveal">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                            <h3>Auto Location</h3>
+                            <p>We detect your location and show the nearest PGs first. See exact distance to each property.</p>
+                        </article>
+                        <article class="benefit-card reveal">
+                            <i class="fa-solid fa-images"></i>
+                            <h3>Real Photos</h3>
+                            <p>Every listing has verified photos so you know exactly what you're getting. No stock images.</p>
+                        </article>
+                        <article class="benefit-card reveal">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <h3>Interactive Map</h3>
+                            <p>See all PGs on an interactive map. Click markers to preview. Get Google Maps directions instantly.</p>
+                        </article>
+                        <article class="benefit-card reveal">
+                            <i class="fa-solid fa-filter"></i>
+                            <h3>Smart Filters</h3>
+                            <p>Filter by area, gender, type, and budget. Find your perfect match in seconds.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container" id="how-it-works">
+                <div class="section-head reveal">
+                    <span class="eyebrow">How it works</span>
+                    <h2>Three steps from search to move-in.</h2>
+                    <p>Enable location, browse nearby PGs, and book — it's that simple.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card reveal">
+                        <span>01</span>
+                        <h3>Enable Location</h3>
+                        <p>Allow location access and we'll find PGs closest to you automatically.</p>
+                    </article>
+                    <article class="step-card reveal">
+                        <span>02</span>
+                        <h3>Browse & Compare</h3>
+                        <p>Filter by area, gender, and budget. View photos, amenities, and ratings.</p>
+                    </article>
+                    <article class="step-card reveal">
+                        <span>03</span>
+                        <h3>Book & Move In</h3>
+                        <p>Book online or call the owner directly. Get Google Maps directions to your new home.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section alt-bg" id="testimonials">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Reviews</span>
+                        <h2>Trusted by students across Bangalore.</h2>
+                        <p>Real feedback from real users who found their PG through HostelMate.</p>
+                    </div>
+                    <div class="testimonial-grid">
+                        <article class="testimonial-card reveal">
+                            <div class="stars">★★★★★</div>
+                            <p>"Found a PG in Koramangala within 5 minutes. The location feature showed me exactly how far each one was from my college."</p>
+                            <strong>Riya Sharma</strong>
+                            <span>Student, Christ University</span>
+                        </article>
+                        <article class="testimonial-card reveal">
+                            <div class="stars">★★★★★</div>
+                            <p>"The map view is amazing. I could see all PGs near my Whitefield office and compare prices instantly. Booked same day!"</p>
+                            <strong>Arjun Mehta</strong>
+                            <span>Software Engineer, Whitefield</span>
+                        </article>
+                        <article class="testimonial-card reveal">
+                            <div class="stars">★★★★★</div>
+                            <p>"As a girl moving to Bangalore, safety was my priority. The gender filter and verified listings gave me confidence to book."</p>
+                            <strong>Neha Iyer</strong>
+                            <span>Working Professional, HSR Layout</span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container faq-section" id="faq">
+                <div class="section-head reveal">
+                    <span class="eyebrow">FAQ</span>
+                    <h2>Quick answers.</h2>
+                </div>
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item reveal" role="button" tabindex="0" aria-expanded="false">
+                        <span>How does location detection work?</span>
+                        <i class="fa-solid fa-plus"></i>
+                        <div class="faq-answer">When you visit the site, we ask for your browser's location permission. If granted, we calculate the distance to each PG and sort them nearest-first. Your location is never stored on our servers.</div>
+                    </div>
+                    <div class="faq-item reveal" role="button" tabindex="0" aria-expanded="false">
+                        <span>Are these real PGs in Bangalore?</span>
+                        <i class="fa-solid fa-plus"></i>
+                        <div class="faq-answer">Yes! All listings are curated from real PGs across Bangalore including Koramangala, HSR Layout, Indiranagar, BTM Layout, Marathahalli, Electronic City, and more.</div>
+                    </div>
+                    <div class="faq-item reveal" role="button" tabindex="0" aria-expanded="false">
+                        <span>Can I filter by girls/boys only PGs?</span>
+                        <i class="fa-solid fa-plus"></i>
+                        <div class="faq-answer">Absolutely. Use the gender filter to see only Boys PG, Girls PG, or Co-ed options. Each listing clearly shows its gender policy.</div>
+                    </div>
+                    <div class="faq-item reveal" role="button" tabindex="0" aria-expanded="false">
+                        <span>How do I get directions to a PG?</span>
+                        <i class="fa-solid fa-plus"></i>
+                        <div class="faq-answer">Click "View on Map" in any property's details — it opens Google Maps with turn-by-turn directions from your current location.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section contact-section alt-bg" id="contact">
+                <div class="container contact-grid">
+                    <div class="contact-copy reveal">
+                        <span class="eyebrow">Contact</span>
+                        <h2>Need help finding a PG?</h2>
+                        <p>Send us your requirements and we'll help you find the perfect PG in Bangalore.</p>
+                        <div class="contact-list">
+                            <div><i class="fa-solid fa-phone"></i> +91 90000 00000</div>
+                            <div><i class="fa-solid fa-envelope"></i> hello@hostelmate.in</div>
+                            <div><i class="fa-solid fa-location-dot"></i> Bangalore, India</div>
+                        </div>
+                    </div>
+                    <form class="contact-form reveal" id="contactForm">
+                        <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+                        <label>Email<input type="email" name="email" placeholder="Your email" required></label>
+                        <label>Message<textarea name="message" rows="5" placeholder="Tell us what you need" required></textarea></label>
+                        <button class="btn btn-primary btn-block" type="submit">Send enquiry</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-grid">
+                <div>
+                    <a class="brand footer-brand" href="#home">
+                        <span class="brand-mark"><i class="fa-solid fa-building-user"></i></span>
+                        <span class="brand-copy"><strong>HostelMate</strong><small>Find PGs near you in Bangalore</small></span>
+                    </a>
+                    <p>Real PG listings with location-based recommendations for students and professionals in Bangalore.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="#explore">Properties</a>
+                    <a href="#features">Benefits</a>
+                    <a href="#how-it-works">How it works</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#contact">Contact</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#home">Top</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- FEATURE MODAL -->
+    <div class="modal" id="featureModal" aria-hidden="true">
+        <div class="modal-card feature-panel" role="dialog" aria-modal="true" aria-labelledby="featureModalTitle">
+            <button class="modal-close" id="featureModalClose" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3 id="featureModalTitle">Feature</h3>
+            </div>
+            <div class="modal-body" id="featureModalBody">
+                <!-- content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="propertyModal" aria-hidden="true">
+        <div class="modal-card property-details" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-media" id="modalMedia"></div>
+                <div class="modal-quick-info">
+                    <span class="eyebrow" id="modalCity">Area</span>
+                    <h3 id="modalTitle">Property title</h3>
+                    <div class="rating-section">
+                        <div class="rating-stars"><i class="fa-solid fa-star"></i> <span id="modalRating">4.8</span> <small id="modalReviews">(234 reviews)</small></div>
+                        <div class="price-badge" id="modalPrice">₹5,200</div>
+                        <div class="distance-info" id="modalDistance"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="details-grid">
+                    <div class="info-section">
+                        <h4><i class="fa-solid fa-location-dot"></i> Location & Contact</h4>
+                        <div class="info-item"><span class="label">Address:</span><span id="modalAddress" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Phone:</span><span id="modalPhone" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Email:</span><span id="modalEmail" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Website:</span><span id="modalWebsite" class="value">-</span></div>
+                        <div class="map-button"><button class="btn btn-secondary" id="viewMapBtn"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions (Google Maps)</button></div>
+                    </div>
+                    <div class="info-section">
+                        <h4><i class="fa-solid fa-building"></i> Property Details</h4>
+                        <div class="info-item"><span class="label">Owner:</span><span id="modalOwner" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Total Rooms:</span><span id="modalRooms" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Available:</span><span id="modalAvailable" class="value">-</span></div>
+                        <div class="info-item"><span class="label">Type:</span><span id="modalType" class="value">-</span></div>
+                    </div>
+                    <div class="info-section full-width">
+                        <h4><i class="fa-solid fa-align-left"></i> Description</h4>
+                        <p id="modalDescription">-</p>
+                    </div>
+                    <div class="info-section full-width">
+                        <h4><i class="fa-solid fa-star"></i> Amenities</h4>
+                        <div class="amenities-grid" id="modalAmenities"></div>
+                    </div>
+                    <div class="info-section full-width">
+                        <h4><i class="fa-solid fa-list"></i> House Rules</h4>
+                        <div id="modalRules" class="rules-list"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="modalBookBtn"><i class="fa-solid fa-check"></i> Book Now</button>
+                    <button class="btn btn-secondary" id="modalCallBtn"><i class="fa-solid fa-phone"></i> Call Owner</button>
+                </div>
+                <form class="booking-form" id="bookingForm">
+                    <h4>Book Your Stay</h4>
+                    <label>Your Name<input type="text" name="name" placeholder="Full name" required></label>
+                    <label>Email<input type="email" name="email" placeholder="your.email@example.com" required></label>
+                    <label>Phone<input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required></label>
+                    <label>Move-in Date<input type="date" name="moveInDate" required></label>
+                    <label>Duration (months)
+                        <select name="duration" required>
+                            <option value="">Select duration</option>
+                            <option value="1">1 month</option>
+                            <option value="3">3 months</option>
+                            <option value="6">6 months</option>
+                            <option value="12">12 months</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-block">Confirm booking</button>
+                    <button type="button" class="btn btn-secondary btn-block" id="cancelBookingBtn">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="chatbot-shell" id="chatbotShell" aria-live="polite">
+        <button class="chatbot-launcher" id="chatbotLauncher" aria-label="Open HostelMate assistant">
+            <i class="fa-solid fa-comments"></i>
+        </button>
+        <section class="chatbot-panel" id="chatbotPanel" aria-hidden="true">
+            <header class="chatbot-header">
+                <div>
+                    <strong>HostelMate Assistant</strong>
+                    <span>Find rooms, bookings, complaints, and payments</span>
+                </div>
+                <button class="chatbot-close" id="chatbotClose" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    Hi, I can help you find a PG, open booking, roommate matching, complaints, payments, or admin pages.
+                </div>
+            </div>
+            <div class="chatbot-quick-actions">
+                <button type="button" class="chatbot-chip" data-chat-action="nearMe">Find PGs near me</button>
+                <button type="button" class="chatbot-chip" data-chat-action="explore">Browse listings</button>
+                <button type="button" class="chatbot-chip" data-chat-action="booking">Book room</button>
+                <button type="button" class="chatbot-chip" data-chat-action="complaint">Complaint help</button>
+            </div>
+            <form class="chatbot-input-row" id="chatbotForm">
+                <input id="chatbotInput" type="text" placeholder="Ask about rooms, payments, complaints..." aria-label="Type your question">
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="places.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
